@@ -1,956 +1,872 @@
 <!DOCTYPE html>
-<!-- saved from url=(0058)file:///C:/Users/amadeira/Downloads/bolao-copa-2026_2.html -->
+<!-- saved from url=(0053)file:///C:/Users/amadeira/Downloads/palpite-jogo.html -->
 <html lang="pt-BR"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bolão Copa do Mundo 2026</title>
-<link href="./Bolão Copa do Mundo 2026_files/css2" rel="stylesheet">
+<title>Palpite do Jogo</title>
+<link href="./index_files/css2" rel="stylesheet">
 <style>
 :root {
-  --verde: #009b4e;
-  --verde-dark: #006b35;
-  --amarelo: #f5c518;
-  --amarelo-dark: #d4a012;
-  --azul: #00275c;
-  --azul-mid: #003f8a;
+  --verde-br: #009c3b;
+  --verde-dark: #006828;
+  --amarelo-br: #FFDF00;
+  --azul-br: #002776;
+  --azul-mid: #003fa3;
   --bg: #001a3a;
-  --surface: #002654;
-  --surface2: #00336e;
-  --border: rgba(245,197,24,0.18);
-  --border2: rgba(255,255,255,0.08);
-  --text: #f0f6ff;
-  --muted: #7fa8d4;
+  --surface: rgba(0,39,118,0.55);
+  --surface2: rgba(0,20,70,0.7);
+  --border: rgba(255,223,0,0.18);
+  --border2: rgba(255,255,255,0.09);
+  --text: #f0f8ff;
+  --muted: #7aaddd;
+  --verde: #00d46a;
+  --vermelho: #ff4444;
 }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
+
 body {
   font-family: 'Barlow', sans-serif;
-  background: var(--bg);
-  color: var(--text);
   min-height: 100vh;
+  color: var(--text);
+  position: relative;
+  overflow-x: hidden;
 }
 
-/* ── HEXAGON PATTERN BG ── */
-body::before {
-  content: '';
+/* ── FUNDO BRASIL ── */
+.bg-layer {
   position: fixed; inset: 0; z-index: 0;
-  background-image:
-    radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0,155,78,0.22) 0%, transparent 60%),
-    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(0,63,138,0.3) 0%, transparent 60%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='64'%3E%3Cpath d='M28 2 L54 17 L54 47 L28 62 L2 47 L2 17 Z' fill='none' stroke='rgba(245,197,24,0.06)' stroke-width='1'/%3E%3C/svg%3E");
-  background-size: auto, auto, 56px 64px;
-  pointer-events: none;
+  background: var(--azul-br);
 }
 
-.wrap { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 0 14px 60px; }
+/* losango verde */
+.bg-layer::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(135deg,
+      transparent 8%,
+      var(--verde-br) 8%,
+      var(--verde-br) 92%,
+      transparent 92%
+    ),
+    linear-gradient(45deg,
+      transparent 8%,
+      var(--verde-br) 8%,
+      var(--verde-br) 92%,
+      transparent 92%
+    );
+  background-size: 100% 100%;
+  clip-path: polygon(50% 4%, 96% 50%, 50% 96%, 4% 50%);
+}
+
+/* círculo azul */
+.bg-layer::after {
+  content: '';
+  position: absolute;
+  width: min(65vw, 420px); height: min(65vw, 420px);
+  border-radius: 50%;
+  background: var(--azul-br);
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  border: 4px solid rgba(255,255,255,0.12);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.06);
+}
+
+/* faixa branca */
+.bg-faixa {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  width: 200%; height: 42px;
+  background: rgba(255,255,255,0.07);
+  z-index: 1; pointer-events: none;
+}
+
+/* estrelas decorativas */
+.bg-stars {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  overflow: hidden;
+}
+.bg-stars span {
+  position: absolute; color: rgba(255,223,0,0.18);
+  font-size: 14px; user-select: none;
+}
+
+/* escurecimento para leitura */
+.bg-overlay {
+  position: fixed; inset: 0; z-index: 2;
+  background: rgba(0,10,40,0.62);
+  backdrop-filter: blur(1px);
+}
+
+.wrap { position: relative; z-index: 3; max-width: 680px; margin: 0 auto; padding: 18px 14px 60px; }
 
 /* ── HEADER ── */
-header {
-  text-align: center;
-  padding: 30px 16px 20px;
-}
-.header-badge {
-  display: inline-flex; align-items: center; gap: 6px;
-  background: rgba(245,197,24,0.1); border: 1px solid rgba(245,197,24,0.3);
-  color: var(--amarelo); font-size: 11px; font-weight: 700;
-  padding: 4px 14px; border-radius: 999px; letter-spacing: 2px;
-  text-transform: uppercase; margin-bottom: 14px;
-}
-.ball-row {
-  display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 14px;
-}
-.ball {
-  width: 52px; height: 52px;
-  background: white;
-  border-radius: 50%;
+header { text-align: center; padding: 20px 0 16px; }
+
+.header-escudo {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: radial-gradient(circle, var(--verde-br), var(--verde-dark));
+  border: 3px solid rgba(255,223,0,0.5);
   display: flex; align-items: center; justify-content: center;
-  font-size: 28px;
-  box-shadow: 0 0 0 3px rgba(245,197,24,0.4), 0 8px 32px rgba(0,0,0,0.4);
-  animation: spin 8s linear infinite;
+  font-size: 30px; margin: 0 auto 12px;
+  box-shadow: 0 0 24px rgba(0,155,60,0.4);
+  animation: glow 3s ease-in-out infinite;
 }
-@keyframes spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
-.title-main {
+@keyframes glow {
+  0%,100%{ box-shadow: 0 0 20px rgba(0,155,60,0.35); }
+  50%{ box-shadow: 0 0 36px rgba(255,223,0,0.45); }
+}
+
+.jogo-flags { display: flex; justify-content: center; align-items: center; gap: 14px; font-size: 44px; margin-bottom: 10px; }
+.jogo-flags .vs-txt {
+  font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+  color: var(--amarelo-br); letter-spacing: 3px;
+}
+
+.jogo-titulo {
   font-family: 'Bebas Neue', sans-serif;
-  font-size: clamp(42px,10vw,80px);
-  letter-spacing: 6px;
-  line-height: 0.9;
-  color: #fff;
-  text-shadow: 0 0 40px rgba(245,197,24,0.25);
+  font-size: clamp(30px, 8vw, 62px);
+  letter-spacing: 4px; line-height: 1; color: #fff;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
 }
-.title-main span { color: var(--amarelo); }
-.title-sub {
+.jogo-titulo .destaque { color: var(--amarelo-br); }
+
+.jogo-sub {
   font-family: 'Barlow Condensed', sans-serif;
-  font-size: 15px; letter-spacing: 4px; color: var(--muted);
-  text-transform: uppercase; margin-top: 8px; font-weight: 600;
-}
-.flags-row {
-  display: flex; justify-content: center; gap: 6px; margin-top: 12px; font-size: 22px;
+  font-size: 12px; letter-spacing: 2.5px; color: var(--muted);
+  text-transform: uppercase; margin-top: 7px; font-weight: 600;
 }
 
-/* ── TABS ── */
-.tabs {
-  display: flex; gap: 4px; padding: 6px;
-  background: rgba(0,38,84,0.7); border: 1px solid var(--border);
-  border-radius: 14px; margin: 18px 0;
-  backdrop-filter: blur(8px);
+/* ── PLACAR CENTRAL ── */
+.placar-card {
+  background: var(--surface);
+  border: 1px solid rgba(255,223,0,0.25);
+  border-radius: 20px; padding: 22px 20px;
+  margin: 16px 0 12px;
+  backdrop-filter: blur(12px);
+  text-align: center;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.3);
 }
-.tab {
-  flex: 1; padding: 11px 6px; border-radius: 10px; border: none;
-  background: transparent; color: var(--muted);
-  font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 700; font-size: 14px; cursor: pointer; transition: all .22s;
-  letter-spacing: 1px; text-transform: uppercase;
+.placar-label {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 11px;
+  font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 14px;
 }
-.tab.active {
-  background: linear-gradient(135deg, var(--verde), var(--verde-dark));
-  color: #fff;
-  box-shadow: 0 4px 20px rgba(0,155,78,0.4);
+.placar-row { display: flex; align-items: center; justify-content: center; gap: 14px; }
+.placar-time { flex: 1; }
+.placar-flag { font-size: 34px; display: block; margin-bottom: 5px; }
+.placar-nome {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 16px;
+  font-weight: 800; letter-spacing: .5px;
 }
-.tab:not(.active):hover { color: var(--text); background: rgba(255,255,255,0.05); }
-
-/* ── VIEWS ── */
-.view { display: none; animation: fadeIn .2s ease; }
-.view.active { display: block; }
-@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
-
-/* ── CARD ── */
-.card {
-  background: rgba(0,38,84,0.75);
-  border: 1px solid var(--border2);
-  border-radius: 16px; padding: 20px; margin-bottom: 14px;
-  backdrop-filter: blur(6px);
+.placar-num {
+  font-family: 'Bebas Neue', sans-serif; font-size: 68px;
+  line-height: 1; color: var(--amarelo-br); letter-spacing: 2px;
+  min-width: 64px; text-align: center;
+  text-shadow: 0 0 30px rgba(255,223,0,0.3);
 }
-.card.gold-border { border-color: rgba(245,197,24,0.3); }
-.card-title {
-  font-family: 'Barlow Condensed', sans-serif;
-  font-size: 17px; font-weight: 700; letter-spacing: 2px;
-  text-transform: uppercase; color: var(--amarelo);
-  margin-bottom: 16px; display: flex; align-items: center; gap: 8px;
+.placar-x {
+  font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--muted);
 }
-.card-title .dot {
-  width: 6px; height: 6px; border-radius: 50%; background: var(--verde); flex-shrink: 0;
+.placar-status { margin-top: 12px; font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .5px; }
+.tag-live {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(255,68,68,0.15); border: 1px solid rgba(255,68,68,0.35);
+  color: #ff6b6b; font-size: 11px; font-weight: 700; padding: 3px 10px;
+  border-radius: 999px; letter-spacing: 1px; text-transform: uppercase; margin-top: 8px;
 }
-
-/* ── FORM ── */
-.field { margin-bottom: 12px; }
-.field label {
-  font-size: 11px; font-weight: 700; color: var(--muted);
-  letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 6px;
-}
-.field input, .field select {
-  width: 100%; padding: 11px 14px; border-radius: 10px;
-  background: rgba(0,20,50,0.6); border: 1.5px solid var(--border2);
-  color: var(--text); font-family: 'Barlow', sans-serif; font-size: 14px; font-weight: 600;
-  outline: none; transition: border .2s; appearance: none;
-}
-.field input:focus, .field select:focus { border-color: var(--verde); background: rgba(0,30,70,0.8); }
-.field select option { background: #001e3a; }
-
-/* ── FASE LABEL ── */
-.fase-tag {
-  font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-  padding: 2px 8px; border-radius: 4px;
-  background: rgba(245,197,24,0.12); color: var(--amarelo); border: 1px solid rgba(245,197,24,0.2);
-  display: inline-block; margin-bottom: 12px;
+.tag-live::before { content:''; width:6px; height:6px; border-radius:50%; background:#ff4444; animation: blink 1s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.tag-ok {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: rgba(0,212,106,0.12); border: 1px solid rgba(0,212,106,0.3);
+  color: var(--verde); font-size: 11px; font-weight: 700; padding: 3px 10px;
+  border-radius: 999px; letter-spacing: 1px; text-transform: uppercase; margin-top: 8px;
 }
 
-/* ── JOGOS GRID ── */
-.jogos-section { margin-bottom: 6px; }
-.jogos-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+/* ── SECTION TITLE ── */
+.sec-title {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 12px;
+  font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec-title::after { content:''; flex:1; height:1px; background:rgba(255,255,255,0.07); }
 
-.jogo-card {
-  background: rgba(0,20,55,0.7);
-  border: 1px solid var(--border2); border-radius: 12px; padding: 12px;
-  transition: border-color .2s, transform .15s;
+/* ── CARDS GRID ── */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 10px; margin-bottom: 16px;
 }
-.jogo-card:hover { border-color: rgba(245,197,24,0.25); transform: translateY(-1px); }
-.jogo-header {
-  display: flex; justify-content: space-between; align-items: center;
-  margin-bottom: 10px;
-}
-.jogo-num { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 1px; }
-.jogo-grupo {
-  font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 4px;
-  background: rgba(0,155,78,0.15); color: var(--verde); border: 1px solid rgba(0,155,78,0.25);
-  letter-spacing: 1px;
-}
-.jogo-times {
-  display: flex; align-items: center; justify-content: space-between; gap: 4px;
-}
-.time-blk { flex: 1; }
-.time-blk.right { text-align: right; }
-.time-flag { font-size: 18px; display: block; }
-.time-nome { font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; display: block; }
-.placar-blk { display: flex; align-items: center; gap: 4px; }
-.placar-inp {
-  width: 34px; height: 34px; text-align: center;
-  border-radius: 8px; border: 1.5px solid var(--border2);
-  background: rgba(0,10,30,0.8); color: var(--amarelo);
-  font-size: 17px; font-weight: 800; font-family: 'Bebas Neue', sans-serif;
-  outline: none; transition: border .2s; letter-spacing: 1px;
-}
-.placar-inp:focus { border-color: var(--amarelo); }
-.placar-x { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-/* ── PIX ── */
+.pessoa-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
+  border-radius: 16px; padding: 14px 10px 12px;
+  text-align: center; transition: border-color .2s, transform .15s;
+  position: relative; overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+.pessoa-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(255,223,0,0.3), transparent);
+}
+.pessoa-card:hover { border-color: rgba(255,223,0,0.3); transform: translateY(-2px); }
+.pessoa-card.acertou { border-color: rgba(0,212,106,0.5); background: rgba(0,100,40,0.25); }
+.pessoa-card.acertou::before { background: linear-gradient(90deg, transparent, var(--verde), transparent); }
+.pessoa-card.errou { border-color: rgba(255,68,68,0.35); background: rgba(80,0,0,0.2); }
+.pessoa-card.errou::before { background: linear-gradient(90deg, transparent, var(--vermelho), transparent); }
+.pessoa-card.pago-ok { box-shadow: 0 0 0 1.5px rgba(0,212,106,0.3); }
+
+.pessoa-avatar {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 1px;
+  margin: 0 auto 8px;
+}
+.av-0 { background: rgba(255,223,0,0.15); color: var(--amarelo-br); border: 1.5px solid rgba(255,223,0,0.3); }
+.av-1 { background: rgba(0,212,106,0.15); color: var(--verde); border: 1.5px solid rgba(0,212,106,0.3); }
+.av-2 { background: rgba(100,149,237,0.15); color: #6495ed; border: 1.5px solid rgba(100,149,237,0.3); }
+.av-3 { background: rgba(255,140,0,0.15); color: #ff8c00; border: 1.5px solid rgba(255,140,0,0.3); }
+.av-4 { background: rgba(221,130,221,0.15); color: #dd82dd; border: 1.5px solid rgba(221,130,221,0.3); }
+
+.pessoa-nome {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 13px; font-weight: 800;
+  letter-spacing: .5px; margin-bottom: 10px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.inp-row { display: flex; align-items: center; justify-content: center; gap: 5px; }
+.inp-placar {
+  width: 36px; height: 36px; text-align: center;
+  border-radius: 8px; border: 1.5px solid rgba(255,255,255,0.1);
+  background: rgba(0,10,40,0.6); color: var(--amarelo-br);
+  font-family: 'Bebas Neue', sans-serif; font-size: 21px; letter-spacing: 1px;
+  outline: none; transition: border .2s;
+  -moz-appearance: textfield;
+}
+.inp-placar::-webkit-inner-spin-button { -webkit-appearance: none; }
+.inp-placar:focus { border-color: var(--amarelo-br); }
+.inp-placar:disabled { opacity: 0.45; cursor: not-allowed; }
+.inp-x { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+.resultado-txt { margin-top: 7px; font-size: 11px; font-weight: 700; letter-spacing: .3px; }
+.r-acerto { color: var(--verde); }
+.r-erro { color: var(--vermelho); }
+.r-aguarda { color: var(--muted); }
+
+.pts-badge {
+  position: absolute; top: 7px; right: 7px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 13px;
+  letter-spacing: 1px; padding: 1px 7px; border-radius: 5px;
+}
+.pts-v { background: rgba(0,212,106,0.2); color: var(--verde); }
+.pts-r { background: rgba(255,68,68,0.15); color: var(--vermelho); }
+
+/* pix mini */
+.pix-mini {
+  margin-top: 8px; padding: 5px 6px; border-radius: 7px;
+  background: rgba(0,155,60,0.1); border: 1px solid rgba(0,155,60,0.2);
+  font-size: 10px; font-weight: 700; cursor: pointer;
+  transition: all .2s; color: var(--verde); letter-spacing: .3px;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.pix-mini:hover { background: rgba(0,155,60,0.2); }
+.pix-mini.pago { background: rgba(0,212,106,0.15); color: var(--verde); border-color: rgba(0,212,106,0.3); }
+.pix-mini.pendente { background: rgba(255,165,0,0.1); color: #ffb347; border-color: rgba(255,165,0,0.25); }
+
+/* ── PIX CARD ── */
 .pix-card {
-  background: linear-gradient(135deg, rgba(0,100,50,0.25), rgba(0,38,84,0.5));
-  border: 1px solid rgba(0,155,78,0.35);
-  border-radius: 16px; padding: 22px; text-align: center; margin-bottom: 14px;
+  background: linear-gradient(135deg, rgba(0,100,40,0.3), rgba(0,39,118,0.4));
+  border: 1px solid rgba(0,155,60,0.35);
+  border-radius: 18px; padding: 20px; margin-bottom: 14px;
+  backdrop-filter: blur(10px); text-align: center;
   position: relative; overflow: hidden;
 }
-.pix-card::before {
+.pix-card::after {
   content: 'PIX';
-  position: absolute; right: -10px; top: -10px;
-  font-family: 'Bebas Neue', sans-serif; font-size: 80px;
-  color: rgba(0,155,78,0.08); letter-spacing: 4px; pointer-events: none;
+  position: absolute; right: -8px; top: -8px;
+  font-family: 'Bebas Neue', sans-serif; font-size: 72px;
+  color: rgba(0,155,60,0.08); letter-spacing: 4px; pointer-events: none;
 }
-.pix-logo { font-size: 36px; margin-bottom: 6px; }
-.pix-label { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
-.pix-key-box {
-  background: rgba(0,10,30,0.5); border: 1px dashed rgba(0,155,78,0.4);
-  border-radius: 8px; padding: 10px 14px; margin: 10px 0;
-  font-weight: 700; font-size: 13px; color: var(--amarelo); word-break: break-all;
+.pix-icon { font-size: 32px; margin-bottom: 6px; }
+.pix-titulo {
+  font-family: 'Bebas Neue', sans-serif; font-size: 20px;
+  letter-spacing: 3px; color: var(--verde); margin-bottom: 4px;
 }
-.pix-valor { font-family: 'Bebas Neue', sans-serif; font-size: 44px; color: #fff; letter-spacing: 2px; line-height: 1; }
+.pix-sub { font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 10px; }
+.pix-key {
+  background: rgba(0,0,0,0.3); border: 1px dashed rgba(0,155,60,0.4);
+  border-radius: 8px; padding: 9px 14px;
+  font-weight: 700; font-size: 13px; color: var(--amarelo-br);
+  word-break: break-all; margin-bottom: 6px; letter-spacing: .3px;
+}
+.pix-valor {
+  font-family: 'Bebas Neue', sans-serif; font-size: 42px;
+  color: #fff; letter-spacing: 2px; line-height: 1;
+}
 .pix-por { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-.btn-pix {
-  margin-top: 12px; padding: 9px 22px; border-radius: 8px;
-  border: 1.5px solid var(--verde); background: transparent;
+.btn-copiar {
+  margin-top: 12px; padding: 9px 22px; border-radius: 9px;
+  border: 1.5px solid var(--verde-br); background: transparent;
   color: var(--verde); font-family: 'Barlow Condensed', sans-serif;
   font-weight: 700; font-size: 14px; letter-spacing: 1px; cursor: pointer; transition: all .2s;
 }
-.btn-pix:hover { background: var(--verde); color: #fff; }
-
-/* ── BTN PRIMARY ── */
-.btn-primary {
-  width: 100%; padding: 15px; border-radius: 12px; border: none;
-  background: linear-gradient(135deg, var(--verde) 0%, var(--verde-dark) 100%);
-  color: #fff; font-family: 'Barlow Condensed', sans-serif;
-  font-weight: 800; font-size: 18px; letter-spacing: 2px; text-transform: uppercase;
-  cursor: pointer; transition: all .2s;
-  box-shadow: 0 4px 24px rgba(0,155,78,0.35);
-}
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,155,78,0.5); }
-.btn-primary:active { transform: none; }
+.btn-copiar:hover { background: var(--verde-br); color: #fff; }
 
 /* ── ADMIN ── */
-.stats-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 14px; }
-.stat-box {
-  background: rgba(0,38,84,0.75); border: 1px solid var(--border2);
-  border-radius: 14px; padding: 16px 12px; text-align: center;
-}
-.stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 40px; line-height: 1; letter-spacing: 1px; }
-.stat-num.v { color: var(--verde); }
-.stat-num.a { color: var(--amarelo); }
-.stat-num.r { color: #ff5a72; }
-.stat-label { font-size: 10px; color: var(--muted); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
-
-.caixa-card {
-  background: rgba(0,38,84,0.75); border: 1px solid rgba(245,197,24,0.25);
-  border-radius: 14px; padding: 16px 20px; margin-bottom: 14px;
-  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
-}
-.caixa-num { font-family: 'Bebas Neue', sans-serif; font-size: 36px; color: var(--amarelo); letter-spacing: 2px; }
-.caixa-label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 2px; }
-
-.btn-export {
-  padding: 10px 18px; border-radius: 10px; border: 1px solid var(--border2);
-  background: rgba(255,255,255,0.05); color: var(--text);
-  font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 14px;
-  letter-spacing: 1px; cursor: pointer; transition: all .2s;
-}
-.btn-export:hover { border-color: var(--amarelo); color: var(--amarelo); }
-
-/* ── TABLE ── */
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-th {
-  padding: 9px 12px; text-align: left;
-  font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
-  color: var(--muted); text-transform: uppercase;
-  border-bottom: 1px solid var(--border2);
-}
-td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; }
-tr:hover td { background: rgba(255,255,255,0.02); }
-.nome-td { font-weight: 700; font-size: 14px; }
-.data-td { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
-
-.badge-pago {
-  display: inline-flex; align-items: center; gap: 4px;
-  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
-  cursor: pointer; transition: all .2s; border: none; font-family: 'Barlow', sans-serif;
-  letter-spacing: .5px;
-}
-.badge-pago.sim { background: rgba(0,155,78,0.18); color: #3dd68c; border: 1px solid rgba(0,155,78,0.3); }
-.badge-pago.nao { background: rgba(255,90,114,0.12); color: #ff7a8a; border: 1px solid rgba(255,90,114,0.2); }
-
-.btn-ver, .btn-del {
-  padding: 5px 11px; border-radius: 7px; font-family: 'Barlow', sans-serif;
-  font-size: 12px; font-weight: 700; cursor: pointer; transition: all .2s;
-}
-.btn-ver { border: 1px solid var(--border2); background: transparent; color: var(--muted); }
-.btn-ver:hover { border-color: var(--amarelo); color: var(--amarelo); }
-.btn-del { border: 1px solid rgba(255,90,114,0.2); background: transparent; color: #ff7a8a; margin-left: 4px; }
-.btn-del:hover { background: rgba(255,90,114,0.12); }
-
-/* ── ADMIN LOCK ── */
-.lock-box { text-align: center; padding: 32px 20px; }
-.lock-icon { font-size: 48px; margin-bottom: 14px; display: block; }
-.lock-input { max-width: 260px; margin: 12px auto; }
-
-/* ── RANKING ── */
-.rank-item {
-  display: flex; align-items: center; gap: 12px;
-  padding: 13px 16px; border-radius: 12px; margin-bottom: 8px;
-  background: rgba(0,20,55,0.6); border: 1px solid var(--border2);
-  transition: all .2s;
-}
-.rank-item:hover { border-color: rgba(245,197,24,0.2); }
-.rank-pos {
-  font-family: 'Bebas Neue', sans-serif; font-size: 24px; width: 30px;
-  text-align: center; color: var(--muted); flex-shrink: 0;
-}
-.rank-pos.g { color: var(--amarelo); }
-.rank-pos.s { color: #b0c4d8; }
-.rank-pos.b { color: #cd8e5a; }
-.rank-info { flex: 1; }
-.rank-nome { font-weight: 700; font-size: 14px; }
-.rank-camp { font-size: 12px; color: var(--muted); margin-top: 2px; }
-.rank-pts { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--verde); letter-spacing: 1px; }
-.rank-pend {
-  font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 5px;
-  background: rgba(255,90,114,0.12); color: #ff7a8a; border: 1px solid rgba(255,90,114,0.2);
-  letter-spacing: 1px; text-transform: uppercase;
-}
-
-/* ── REGRAS ── */
-.regra-item {
-  display: flex; gap: 12px; align-items: flex-start; padding: 12px 0;
-  border-bottom: 1px solid var(--border2);
-}
-.regra-item:last-child { border-bottom: none; padding-bottom: 0; }
-.regra-pts {
-  font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--amarelo);
-  letter-spacing: 1px; flex-shrink: 0; width: 36px; text-align: center; line-height: 1.1;
-}
-.regra-txt { font-weight: 700; font-size: 14px; }
-.regra-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-
-/* ── PALPITES MODAL (inline) ── */
-.palpites-detail { display: none; }
-.palpites-detail.open { display: block; }
-.palpites-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-.palpite-item {
-  background: rgba(0,10,35,0.6); border: 1px solid var(--border2);
-  border-radius: 9px; padding: 10px 12px;
+.accordion-btn {
+  width: 100%; padding: 12px 16px; border-radius: 12px;
+  border: 1px solid var(--border2); background: var(--surface2);
+  color: var(--muted); font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700; font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; text-align: left; margin-bottom: 10px; transition: all .2s;
   display: flex; justify-content: space-between; align-items: center;
+  backdrop-filter: blur(8px);
 }
-.palpite-jogo { font-size: 12px; font-weight: 700; color: var(--muted); }
-.palpite-placar {
-  font-family: 'Bebas Neue', sans-serif; font-size: 17px;
-  color: var(--amarelo); letter-spacing: 2px;
-}
-.detail-row { padding: 10px 14px; border-radius: 9px; margin-top: 10px; font-weight: 700; font-size: 13px; }
+.accordion-btn:hover { border-color: rgba(255,223,0,0.3); color: var(--amarelo-br); }
+.accordion-body { display: none; }
+.accordion-body.open { display: block; }
 
-/* ── OVERLAY MODAL ── */
-.overlay {
-  position: fixed; inset: 0; background: rgba(0,10,30,0.8);
-  backdrop-filter: blur(8px); z-index: 100;
-  display: flex; align-items: center; justify-content: center; padding: 20px;
-  opacity: 0; pointer-events: none; transition: opacity .22s;
+.admin-card {
+  background: var(--surface); border: 1px solid var(--border2);
+  border-radius: 16px; padding: 18px 20px; margin-bottom: 10px;
+  backdrop-filter: blur(10px);
 }
-.overlay.open { opacity: 1; pointer-events: all; }
-.modal {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 20px; padding: 24px; max-width: 500px; width: 100%;
-  max-height: 82vh; overflow-y: auto;
-  transform: translateY(16px); transition: transform .22s;
+.admin-title {
+  font-family: 'Barlow Condensed', sans-serif; font-size: 12px;
+  font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 14px;
 }
-.overlay.open .modal { transform: none; }
-.modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
-.modal-title { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 3px; color: var(--amarelo); }
-.btn-close { background: none; border: none; color: var(--muted); font-size: 22px; cursor: pointer; }
+.admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.admin-field label {
+  font-size: 10px; font-weight: 700; color: var(--muted);
+  letter-spacing: 1.5px; text-transform: uppercase; display: block; margin-bottom: 5px;
+}
+.admin-field input {
+  width: 100%; padding: 9px 12px; border-radius: 9px;
+  background: rgba(0,10,40,0.6); border: 1.5px solid var(--border2);
+  color: var(--text); font-family: 'Barlow', sans-serif; font-size: 13px; font-weight: 600;
+  outline: none; transition: border .2s;
+}
+.admin-field input:focus { border-color: var(--amarelo-br); }
+.admin-field.span2 { grid-column: 1/-1; }
 
-/* ── TOAST ── */
+.res-row { display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+.res-inp {
+  width: 54px; height: 46px; text-align: center;
+  border-radius: 10px; border: 1.5px solid var(--border2);
+  background: rgba(0,10,40,0.7); color: var(--amarelo-br);
+  font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: 1px;
+  outline: none; transition: border .2s;
+  -moz-appearance: textfield;
+}
+.res-inp::-webkit-inner-spin-button { -webkit-appearance: none; }
+.res-inp:focus { border-color: var(--amarelo-br); }
+.res-x { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--muted); }
+.res-label { font-family: 'Barlow Condensed', sans-serif; font-weight: 800; font-size: 15px; }
+
+.btn-row { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+.btn-am {
+  flex:1; padding: 11px; border-radius: 10px; border: none;
+  background: var(--amarelo-br); color: #000;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.btn-am:hover { background: #ffe930; transform: translateY(-1px); }
+.btn-vd {
+  flex:1; padding: 11px; border-radius: 10px; border: none;
+  background: var(--verde-br); color: #fff;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; transition: all .2s;
+}
+.btn-vd:hover { background: #00b844; transform: translateY(-1px); }
+.btn-rm {
+  padding: 11px 14px; border-radius: 10px;
+  border: 1.5px solid rgba(255,68,68,0.3); background: transparent;
+  color: var(--vermelho); font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 15px; letter-spacing: 1.5px; cursor: pointer; transition: all .2s;
+}
+.btn-rm:hover { background: rgba(255,68,68,0.1); }
+
+/* lock */
+.lock-box { text-align: center; padding: 8px 0; }
+.lock-inp {
+  display: block; max-width: 220px; margin: 0 auto 10px;
+  padding: 10px 14px; border-radius: 10px;
+  background: rgba(0,10,40,0.6); border: 1.5px solid var(--border2);
+  color: var(--text); font-family: 'Barlow', sans-serif; font-size: 14px;
+  outline: none; width: 100%; text-align: center;
+}
+.lock-inp:focus { border-color: var(--amarelo-br); }
+.btn-lock {
+  padding: 10px 28px; border-radius: 10px; border: none;
+  background: var(--amarelo-br); color: #000;
+  font-family: 'Barlow Condensed', sans-serif; font-weight: 800;
+  font-size: 15px; letter-spacing: 1.5px; cursor: pointer;
+}
+.lock-err { color: var(--vermelho); font-size: 12px; margin-top: 8px; font-weight: 700; display: none; }
+
+/* toast */
 .toast {
   position: fixed; bottom: 24px; left: 50%;
   transform: translateX(-50%) translateY(70px);
-  background: var(--verde); color: #fff; padding: 12px 22px;
-  border-radius: 12px; font-weight: 700; font-size: 14px; z-index: 200;
-  transition: transform .28s; box-shadow: 0 8px 28px rgba(0,155,78,0.5);
-  white-space: nowrap;
+  background: var(--verde); color: #000; padding: 11px 22px;
+  border-radius: 12px; font-weight: 700; font-size: 14px;
+  z-index: 999; transition: transform .28s; white-space: nowrap;
+  font-family: 'Barlow Condensed', sans-serif; letter-spacing: 1px;
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
-/* ── EMPTY ── */
-.empty { text-align: center; padding: 36px 16px; color: var(--muted); }
-.empty-icon { font-size: 44px; margin-bottom: 10px; display: block; }
-.empty p { font-weight: 700; font-size: 15px; }
-.empty small { font-size: 13px; display: block; margin-top: 5px; }
-
-/* ── DIVIDER ── */
-.divider { border: none; border-top: 1px solid var(--border2); margin: 14px 0; }
-
 @media(max-width:500px){
-  .jogos-grid { grid-template-columns: 1fr; }
-  .stats-row { gap: 7px; }
-  .stat-num { font-size: 32px; }
-  .palpites-grid { grid-template-columns: 1fr; }
+  .cards-grid { grid-template-columns: repeat(2,1fr); }
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-field.span2 { grid-column: 1; }
 }
 </style>
 </head>
 <body>
+
+<!-- BG BRASIL -->
+<div class="bg-layer"></div>
+<div class="bg-faixa"></div>
+<div class="bg-stars" id="bg-stars"><span style="left: 15%; top: 20%; opacity: 0.08; font-size: 9.41463px;">★</span><span style="left: 25%; top: 70%; opacity: 0.1; font-size: 13.5046px;">★</span><span style="left: 35%; top: 10%; opacity: 0.16; font-size: 8.47373px;">★</span><span style="left: 45%; top: 85%; opacity: 0.11; font-size: 15.3004px;">★</span><span style="left: 55%; top: 30%; opacity: 0.09; font-size: 11.5493px;">★</span><span style="left: 65%; top: 60%; opacity: 0.11; font-size: 9.20329px;">★</span><span style="left: 75%; top: 15%; opacity: 0.14; font-size: 12.4547px;">★</span><span style="left: 85%; top: 75%; opacity: 0.13; font-size: 10.1034px;">★</span><span style="left: 10%; top: 45%; opacity: 0.21; font-size: 8.47791px;">★</span><span style="left: 90%; top: 50%; opacity: 0.08; font-size: 8.80005px;">★</span><span style="left: 20%; top: 90%; opacity: 0.15; font-size: 9.19805px;">★</span><span style="left: 80%; top: 35%; opacity: 0.15; font-size: 9.22372px;">★</span><span style="left: 50%; top: 5%; opacity: 0.15; font-size: 8.52269px;">★</span><span style="left: 30%; top: 55%; opacity: 0.18; font-size: 9.57893px;">★</span><span style="left: 70%; top: 80%; opacity: 0.18; font-size: 15.9529px;">★</span></div>
+<div class="bg-overlay"></div>
+
 <div class="wrap">
 
-<!-- ── HEADER ── -->
+<!-- HEADER -->
 <header>
-  <div class="header-badge">⚽ Bolão Oficial</div>
-  <div class="ball-row">
-    <div class="ball">⚽</div>
+  <div class="header-escudo">⚽</div>
+  <div class="jogo-flags">
+    <span id="flag1">🇧🇷</span>
+    <span class="vs-txt">VS</span>
+    <span id="flag2">🇦🇷</span>
   </div>
-  <div class="title-main">COPA DO <span>MUNDO</span></div>
-  <div class="title-main" style="color:var(--amarelo);font-size:clamp(30px,7vw,58px)">2026</div>
-  <div class="title-sub">USA · MEXICO · CANADA</div>
-  <div class="flags-row">🇺🇸🇲🇽🇨🇦🏆🌍</div>
+  <div class="jogo-titulo">
+    <span id="h-t1">Brasil</span>
+    <span class="destaque"> × </span>
+    <span id="h-t2">Argentina</span>
+  </div>
+  <div class="jogo-sub" id="h-info">Copa do Mundo 2026 · Grupo A</div>
 </header>
 
-<!-- ── TABS ── -->
-<div class="tabs">
-  <button class="tab active" onclick="showTab(&#39;apostar&#39;,this)">⚽ Apostar</button>
-  <button class="tab" onclick="showTab(&#39;admin&#39;,this)">🛡 Admin</button>
-  <button class="tab" onclick="showTab(&#39;ranking&#39;,this)">🏅 Ranking</button>
+<!-- PLACAR CENTRAL -->
+<div class="placar-card">
+  <div class="placar-label">🏟️ Placar oficial</div>
+  <div class="placar-row">
+    <div class="placar-time">
+      <span class="placar-flag" id="pc-f1">🇧🇷</span>
+      <span class="placar-nome" id="pc-t1">Brasil</span>
+    </div>
+    <div>
+      <div style="display:flex;align-items:center;gap:10px">
+        <div class="placar-num" id="pc-g1">?</div>
+        <div class="placar-x">×</div>
+        <div class="placar-num" id="pc-g2">?</div>
+      </div>
+    </div>
+    <div class="placar-time">
+      <span class="placar-flag" id="pc-f2">🇦🇷</span>
+      <span class="placar-nome" id="pc-t2">Argentina</span>
+    </div>
+  </div>
+  <div id="pc-status-wrap"><div class="placar-status">Aguardando o jogo começar</div></div>
 </div>
 
-<!-- ════════════ APOSTAR ════════════ -->
-<div class="view active" id="view-apostar">
-
-  <div class="card gold-border">
-    <div class="card-title"><span class="dot"></span>Dados do participante</div>
-    <div class="field">
-      <label>Seu nome completo</label>
-      <input type="text" id="inp-nome" placeholder="Ex: Maria Silva">
-    </div>
-    <div class="field">
-      <label>🏆 Campeão da Copa</label>
-      <select id="inp-campeon">
-        <option value="">Quem vai ser campeão?</option>
-        <option>🇧🇷 Brasil</option>
-        <option>🇦🇷 Argentina</option>
-        <option>🇫🇷 França</option>
-        <option>🏴󠁧󠁢󠁥󠁮󠁧󠁿 Inglaterra</option>
-        <option>🇩🇪 Alemanha</option>
-        <option>🇪🇸 Espanha</option>
-        <option>🇵🇹 Portugal</option>
-        <option>🇺🇾 Uruguai</option>
-        <option>🇳🇱 Holanda</option>
-        <option>🇧🇪 Bélgica</option>
-        <option>🇨🇷 Costa Rica</option>
-        <option>🇲🇽 México</option>
-        <option>🇺🇸 Estados Unidos</option>
-        <option>🇨🇭 Suíça</option>
-        <option>🇲🇦 Marrocos</option>
-        <option>Outro</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title"><span class="dot"></span>Placares dos jogos</div>
-    <div id="jogos-container">
-    <div class="jogos-section">
-      <span class="fase-tag">Grupo A</span>
-      <div class="jogos-grid">
-        
-          <div class="jogo-card">
-            <div class="jogo-header">
-              <span class="jogo-num">🇺🇸 × 🇲🇽</span>
-              <span class="jogo-grupo">GRP A</span>
-            </div>
-            <div class="jogo-times">
-              <div class="time-blk">
-                <span class="time-flag">🇺🇸</span>
-                <span class="time-nome">EUA</span>
-              </div>
-              <div class="placar-blk">
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j1_1" placeholder="0">
-                <span class="placar-x">×</span>
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j1_2" placeholder="0">
-              </div>
-              <div class="time-blk right">
-                <span class="time-flag">🇲🇽</span>
-                <span class="time-nome">México</span>
-              </div>
-            </div>
-          </div>
-        
-          <div class="jogo-card">
-            <div class="jogo-header">
-              <span class="jogo-num">🇧🇷 × 🇦🇷</span>
-              <span class="jogo-grupo">GRP A</span>
-            </div>
-            <div class="jogo-times">
-              <div class="time-blk">
-                <span class="time-flag">🇧🇷</span>
-                <span class="time-nome">Brasil</span>
-              </div>
-              <div class="placar-blk">
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j2_1" placeholder="0">
-                <span class="placar-x">×</span>
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j2_2" placeholder="0">
-              </div>
-              <div class="time-blk right">
-                <span class="time-flag">🇦🇷</span>
-                <span class="time-nome">Argentina</span>
-              </div>
-            </div>
-          </div>
-        
+<!-- CAIXINHAS -->
+<div class="sec-title">🎯 Palpites do grupo</div>
+<div class="cards-grid" id="cards-grid"><div class="pessoa-card">
+      
+      <div class="pessoa-avatar av-0">J</div>
+      <div class="pessoa-nome">João</div>
+      <div class="inp-row">
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;João&#39;,this,1)">
+        <span class="inp-x">×</span>
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;João&#39;,this,2)">
       </div>
-    </div>
-  
-    <div class="jogos-section">
-      <span class="fase-tag">Grupo B</span>
-      <div class="jogos-grid">
-        
-          <div class="jogo-card">
-            <div class="jogo-header">
-              <span class="jogo-num">🇩🇪 × 🇫🇷</span>
-              <span class="jogo-grupo">GRP B</span>
-            </div>
-            <div class="jogo-times">
-              <div class="time-blk">
-                <span class="time-flag">🇩🇪</span>
-                <span class="time-nome">Alemanha</span>
-              </div>
-              <div class="placar-blk">
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j3_1" placeholder="0">
-                <span class="placar-x">×</span>
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j3_2" placeholder="0">
-              </div>
-              <div class="time-blk right">
-                <span class="time-flag">🇫🇷</span>
-                <span class="time-nome">França</span>
-              </div>
-            </div>
-          </div>
-        
-          <div class="jogo-card">
-            <div class="jogo-header">
-              <span class="jogo-num">🇪🇸 × 🇵🇹</span>
-              <span class="jogo-grupo">GRP B</span>
-            </div>
-            <div class="jogo-times">
-              <div class="time-blk">
-                <span class="time-flag">🇪🇸</span>
-                <span class="time-nome">Espanha</span>
-              </div>
-              <div class="placar-blk">
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j4_1" placeholder="0">
-                <span class="placar-x">×</span>
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j4_2" placeholder="0">
-              </div>
-              <div class="time-blk right">
-                <span class="time-flag">🇵🇹</span>
-                <span class="time-nome">Portugal</span>
-              </div>
-            </div>
-          </div>
-        
+      <div class="resultado-txt r-aguarda">Aguardando palpite</div>
+      <div class="pix-mini pendente" onclick="togglePix(&#39;João&#39;)">⏳ PIX pendente</div>
+    </div><div class="pessoa-card">
+      
+      <div class="pessoa-avatar av-1">M</div>
+      <div class="pessoa-nome">Maria</div>
+      <div class="inp-row">
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Maria&#39;,this,1)">
+        <span class="inp-x">×</span>
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Maria&#39;,this,2)">
       </div>
-    </div>
-  
-    <div class="jogos-section">
-      <span class="fase-tag">Grupo C</span>
-      <div class="jogos-grid">
-        
-          <div class="jogo-card">
-            <div class="jogo-header">
-              <span class="jogo-num">🏴󠁧󠁢󠁥󠁮󠁧󠁿 × 🇳🇱</span>
-              <span class="jogo-grupo">GRP C</span>
-            </div>
-            <div class="jogo-times">
-              <div class="time-blk">
-                <span class="time-flag">🏴󠁧󠁢󠁥󠁮󠁧󠁿</span>
-                <span class="time-nome">Inglaterra</span>
-              </div>
-              <div class="placar-blk">
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j5_1" placeholder="0">
-                <span class="placar-x">×</span>
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j5_2" placeholder="0">
-              </div>
-              <div class="time-blk right">
-                <span class="time-flag">🇳🇱</span>
-                <span class="time-nome">Holanda</span>
-              </div>
-            </div>
-          </div>
-        
-          <div class="jogo-card">
-            <div class="jogo-header">
-              <span class="jogo-num">🇺🇾 × 🇧🇪</span>
-              <span class="jogo-grupo">GRP C</span>
-            </div>
-            <div class="jogo-times">
-              <div class="time-blk">
-                <span class="time-flag">🇺🇾</span>
-                <span class="time-nome">Uruguai</span>
-              </div>
-              <div class="placar-blk">
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j6_1" placeholder="0">
-                <span class="placar-x">×</span>
-                <input class="placar-inp" type="number" min="0" max="20" id="p_j6_2" placeholder="0">
-              </div>
-              <div class="time-blk right">
-                <span class="time-flag">🇧🇪</span>
-                <span class="time-nome">Bélgica</span>
-              </div>
-            </div>
-          </div>
-        
+      <div class="resultado-txt r-aguarda">Aguardando palpite</div>
+      <div class="pix-mini pendente" onclick="togglePix(&#39;Maria&#39;)">⏳ PIX pendente</div>
+    </div><div class="pessoa-card">
+      
+      <div class="pessoa-avatar av-2">P</div>
+      <div class="pessoa-nome">Pedro</div>
+      <div class="inp-row">
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Pedro&#39;,this,1)">
+        <span class="inp-x">×</span>
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Pedro&#39;,this,2)">
       </div>
-    </div>
-  </div>
-  </div>
+      <div class="resultado-txt r-aguarda">Aguardando palpite</div>
+      <div class="pix-mini pendente" onclick="togglePix(&#39;Pedro&#39;)">⏳ PIX pendente</div>
+    </div><div class="pessoa-card">
+      
+      <div class="pessoa-avatar av-3">A</div>
+      <div class="pessoa-nome">Ana</div>
+      <div class="inp-row">
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Ana&#39;,this,1)">
+        <span class="inp-x">×</span>
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Ana&#39;,this,2)">
+      </div>
+      <div class="resultado-txt r-aguarda">Aguardando palpite</div>
+      <div class="pix-mini pendente" onclick="togglePix(&#39;Ana&#39;)">⏳ PIX pendente</div>
+    </div><div class="pessoa-card">
+      
+      <div class="pessoa-avatar av-4">C</div>
+      <div class="pessoa-nome">Carlos</div>
+      <div class="inp-row">
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Carlos&#39;,this,1)">
+        <span class="inp-x">×</span>
+        <input class="inp-placar" type="number" min="0" max="20" value="" placeholder="0" oninput="savePal(&#39;Carlos&#39;,this,2)">
+      </div>
+      <div class="resultado-txt r-aguarda">Aguardando palpite</div>
+      <div class="pix-mini pendente" onclick="togglePix(&#39;Carlos&#39;)">⏳ PIX pendente</div>
+    </div></div>
 
-  <div class="pix-card">
-    <div class="pix-logo">💚</div>
-    <div class="pix-label">Pagamento via PIX</div>
-    <div class="pix-key-box" id="pix-display">ylsimarsilva@gmail.com</div>
-    <div class="pix-valor">R$ 5</div>
-    <div class="pix-por">por participante · cota única</div>
-    <button class="btn-pix" onclick="copiarPix()">📋 Copiar chave PIX</button>
-  </div>
-
-  <button class="btn-primary" onclick="enviarPalpite()">🚀 Confirmar meu palpite</button>
+<!-- PIX -->
+<div class="sec-title">💸 Pagamento</div>
+<div class="pix-card">
+  <div class="pix-icon">💚</div>
+  <div class="pix-titulo">Chave PIX</div>
+  <div class="pix-sub">Envie sua cota para participar</div>
+  <div class="pix-key" id="pix-display">ylsimarsilva@gmail.com</div>
+  <div class="pix-valor">R$ 5</div>
+  <div class="pix-por">por participante · cota única</div>
+  <button class="btn-copiar" onclick="copiarPix()">📋 Copiar chave PIX</button>
 </div>
 
-<!-- ════════════ ADMIN ════════════ -->
-<div class="view" id="view-admin">
+<!-- ADMIN -->
+<button class="accordion-btn" onclick="toggleAdmin()">
+  🔧 Painel do administrador <span id="acc-seta">▼</span>
+</button>
+<div class="accordion-body" id="acc-body">
 
-  <div id="admin-lock" class="card">
+  <div class="admin-card" id="lock-box">
+    <div class="admin-title">🔐 Acesso restrito</div>
     <div class="lock-box">
-      <span class="lock-icon">🔐</span>
-      <div class="card-title" style="justify-content:center;margin-bottom:12px">Área da Organizadora</div>
-      <div class="field lock-input">
-        <label>Senha</label>
-        <input type="password" id="inp-senha" placeholder="Digite a senha" onkeydown="if(event.key===&#39;Enter&#39;)verificarSenha()">
-      </div>
-      <button class="btn-primary" style="max-width:220px;margin:0 auto;font-size:15px" onclick="verificarSenha()">Entrar</button>
-      <div id="senha-erro" style="color:#ff7a8a;font-size:13px;margin-top:10px;display:none;font-weight:700">⚠️ Senha incorreta</div>
+      <input type="password" class="lock-inp" id="inp-senha" placeholder="Senha do admin" onkeydown="if(event.key===&#39;Enter&#39;)entrar()">
+      <button class="btn-lock" onclick="entrar()">Entrar</button>
+      <div class="lock-err" id="lock-err">Senha incorreta</div>
     </div>
   </div>
 
-  <div id="admin-content" style="display:none">
-
-    <div class="stats-row">
-      <div class="stat-box">
-        <div class="stat-num v" id="stat-total">0</div>
-        <div class="stat-label">Participantes</div>
+  <div class="admin-card" id="admin-painel" style="display:none">
+    <div class="admin-title">⚙️ Editar jogo</div>
+    <div class="admin-grid">
+      <div class="admin-field">
+        <label>Bandeira time 1</label>
+        <input id="a-f1" value="🇧🇷" placeholder="🇧🇷">
       </div>
-      <div class="stat-box">
-        <div class="stat-num a" id="stat-pagos">0</div>
-        <div class="stat-label">PIX recebidos</div>
+      <div class="admin-field">
+        <label>Nome time 1</label>
+        <input id="a-t1" value="Brasil">
       </div>
-      <div class="stat-box">
-        <div class="stat-num r" id="stat-pend">0</div>
-        <div class="stat-label">Pendentes</div>
+      <div class="admin-field">
+        <label>Bandeira time 2</label>
+        <input id="a-f2" value="🇦🇷" placeholder="🇦🇷">
+      </div>
+      <div class="admin-field">
+        <label>Nome time 2</label>
+        <input id="a-t2" value="Argentina">
+      </div>
+      <div class="admin-field span2">
+        <label>Fase / data / competição</label>
+        <input id="a-info" value="Copa do Mundo 2026 · Grupo A">
+      </div>
+      <div class="admin-field span2">
+        <label>Participantes (separados por vírgula)</label>
+        <input id="a-nomes" value="João, Maria, Pedro, Ana, Carlos">
+      </div>
+      <div class="admin-field span2">
+        <label>Adicionar participante</label>
+        <div style="display:flex;gap:8px">
+          <input id="a-novo" placeholder="Nome do novo participante" onkeydown="if(event.key===&#39;Enter&#39;)addParticipante()" style="flex:1">
+          <button onclick="addParticipante()" style="padding:9px 16px;border-radius:9px;border:none;background:var(--amarelo-br);color:#000;font-family:&#39;Barlow Condensed&#39;,sans-serif;font-weight:800;font-size:14px;letter-spacing:1px;cursor:pointer;white-space:nowrap">+ Adicionar</button>
+        </div>
+      </div>
+      <div class="admin-field span2">
+        <label>Remover participante</label>
+        <div id="lista-remover" style="display:flex;flex-wrap:wrap;gap:7px;margin-top:2px"></div>
+      </div>
+      <div class="admin-field span2">
+        <label>Chave PIX</label>
+        <input id="a-pix" value="ylsimarsilva@gmail.com">
+      </div>
+      <div class="admin-field span2">
+        <label>Valor da cota (R$)</label>
+        <input id="a-valor" value="5" type="number" min="1">
       </div>
     </div>
 
-    <div class="caixa-card">
-      <div>
-        <div class="caixa-label">💰 Caixa total arrecadado</div>
-        <div class="caixa-num" id="stat-caixa">R$ 0</div>
-      </div>
-      <button class="btn-export" onclick="exportarCSV()">📥 Exportar CSV</button>
-    </div>
-
-    <div class="card">
-      <div class="card-title"><span class="dot"></span>Lista de participantes</div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>#</th><th>Nome</th><th>Campeão</th><th>PIX</th><th>Ver</th>
-            </tr>
-          </thead>
-          <tbody id="tabela-body"></tbody>
-        </table>
-      </div>
-      <div id="empty-admin" class="empty" style="display:none">
-        <span class="empty-icon">📋</span>
-        <p>Nenhum participante ainda</p>
-        <small>Os palpites aparecem aqui em tempo real</small>
+    <div style="margin-top:18px">
+      <div class="admin-title">🏁 Resultado oficial</div>
+      <div class="res-row">
+        <span class="res-label" id="al-t1">Brasil</span>
+        <input type="number" class="res-inp" id="a-g1" min="0" max="20" placeholder="0">
+        <span class="res-x">×</span>
+        <input type="number" class="res-inp" id="a-g2" min="0" max="20" placeholder="0">
+        <span class="res-label" id="al-t2">Argentina</span>
       </div>
     </div>
 
+    <div class="admin-title" style="margin-top:18px">💳 Status PIX dos participantes</div>
+    <div id="admin-pix-list"></div>
+
+    <div class="btn-row">
+      <button class="btn-am" onclick="atualizarJogo()">✏️ Atualizar jogo</button>
+      <button class="btn-vd" onclick="confirmarResultado()">✅ Confirmar resultado</button>
+      <button class="btn-rm" onclick="resetarJogo()">🔄 Novo jogo</button>
+    </div>
   </div>
+
 </div>
-
-<!-- ════════════ RANKING ════════════ -->
-<div class="view" id="view-ranking">
-  <div class="card">
-    <div class="card-title"><span class="dot"></span>Ranking geral</div>
-    <div id="ranking-list"></div>
-    <div id="empty-ranking" class="empty">
-      <span class="empty-icon">🏆</span>
-      <p>Ranking disponível após os jogos</p>
-      <small>Faça seu palpite e entre na disputa!</small>
-    </div>
-  </div>
-
-  <div class="card" style="margin-top:12px">
-    <div class="card-title"><span class="dot"></span>Pontuação</div>
-    <div class="regra-item">
-      <div class="regra-pts">3</div>
-      <div>
-        <div class="regra-txt">🎯 Placar exato</div>
-        <div class="regra-sub">Acertou o resultado exato dos dois times</div>
-      </div>
-    </div>
-    <div class="regra-item">
-      <div class="regra-pts">1</div>
-      <div>
-        <div class="regra-txt">✅ Vencedor ou empate</div>
-        <div class="regra-sub">Acertou quem ganhou (sem o placar exato)</div>
-      </div>
-    </div>
-    <div class="regra-item">
-      <div class="regra-pts">+5</div>
-      <div>
-        <div class="regra-txt">🏆 Bônus campeão</div>
-        <div class="regra-sub">Acertou o campeão da Copa do Mundo</div>
-      </div>
-    </div>
-  </div>
-</div>
-
 </div><!-- /wrap -->
 
-<!-- ── MODAL PALPITES ── -->
-<div class="overlay" id="modal-overlay">
-  <div class="modal">
-    <div class="modal-hdr">
-      <div class="modal-title" id="modal-nome">Palpites</div>
-      <button class="btn-close" onclick="fecharModal()">✕</button>
-    </div>
-    <div id="modal-body"></div>
-  </div>
-</div>
-
-<!-- ── TOAST ── -->
 <div class="toast" id="toast"></div>
 
 <script>
 const SENHA = 'copa2026';
-const PIX   = 'ylsimarsilva@gmail.com';
-const VALOR = 5;
-const SK    = 'bolao_copa26_v3';
+const SK = 'palpite_v3';
+const CORES = ['av-0','av-1','av-2','av-3','av-4'];
 
-const JOGOS = [
-  {id:'j1',f1:'🇺🇸',t1:'EUA',f2:'🇲🇽',t2:'México',g:'A'},
-  {id:'j2',f1:'🇧🇷',t1:'Brasil',f2:'🇦🇷',t2:'Argentina',g:'A'},
-  {id:'j3',f1:'🇩🇪',t1:'Alemanha',f2:'🇫🇷',t2:'França',g:'B'},
-  {id:'j4',f1:'🇪🇸',t1:'Espanha',f2:'🇵🇹',t2:'Portugal',g:'B'},
-  {id:'j5',f1:'🏴󠁧󠁢󠁥󠁮󠁧󠁿',t1:'Inglaterra',f2:'🇳🇱',t2:'Holanda',g:'C'},
-  {id:'j6',f1:'🇺🇾',t1:'Uruguai',f2:'🇧🇪',t2:'Bélgica',g:'C'},
-];
+let S = JSON.parse(localStorage.getItem(SK) || JSON.stringify({
+  t1:'Brasil', f1:'🇧🇷',
+  t2:'Argentina', f2:'🇦🇷',
+  info:'Copa do Mundo 2026 · Grupo A',
+  nomes:['João','Maria','Pedro','Ana','Carlos'],
+  pix:'ylsimarsilva@gmail.com',
+  valor:5,
+  palpites:{},
+  pixPago:{},
+  oficial:{g1:null,g2:null},
+  fin:false
+}));
 
-let dados = JSON.parse(localStorage.getItem(SK)||'{"p":[]}');
-let adminOk = false;
+let adminOk=false, accAberto=false;
+function salvar(){ localStorage.setItem(SK,JSON.stringify(S)); }
+function ini(n){ return n.trim().split(' ').map(p=>p[0]).join('').slice(0,2).toUpperCase(); }
 
-function salvar(){ localStorage.setItem(SK, JSON.stringify(dados)); }
+/* ── BG ESTRELAS ── */
+(function(){
+  const c=document.getElementById('bg-stars');
+  const pos=[[15,20],[25,70],[35,10],[45,85],[55,30],[65,60],[75,15],[85,75],[10,45],[90,50],[20,90],[80,35],[50,5],[30,55],[70,80]];
+  pos.forEach(([l,t])=>{
+    const s=document.createElement('span');
+    s.textContent='★';
+    s.style.left=l+'%'; s.style.top=t+'%';
+    s.style.opacity=(Math.random()*0.15+0.08).toFixed(2);
+    s.style.fontSize=(Math.random()*8+8)+'px';
+    c.appendChild(s);
+  });
+})();
 
-/* ── RENDER JOGOS ── */
-function renderJogos(){
-  const c = document.getElementById('jogos-container');
-  const grupos = [...new Set(JOGOS.map(j=>j.g))];
-  c.innerHTML = grupos.map(g=>`
-    <div class="jogos-section">
-      <span class="fase-tag">Grupo ${g}</span>
-      <div class="jogos-grid">
-        ${JOGOS.filter(j=>j.g===g).map(j=>`
-          <div class="jogo-card">
-            <div class="jogo-header">
-              <span class="jogo-num">${j.f1} × ${j.f2}</span>
-              <span class="jogo-grupo">GRP ${j.g}</span>
-            </div>
-            <div class="jogo-times">
-              <div class="time-blk">
-                <span class="time-flag">${j.f1}</span>
-                <span class="time-nome">${j.t1}</span>
-              </div>
-              <div class="placar-blk">
-                <input class="placar-inp" type="number" min="0" max="20" id="p_${j.id}_1" placeholder="0">
-                <span class="placar-x">×</span>
-                <input class="placar-inp" type="number" min="0" max="20" id="p_${j.id}_2" placeholder="0">
-              </div>
-              <div class="time-blk right">
-                <span class="time-flag">${j.f2}</span>
-                <span class="time-nome">${j.t2}</span>
-              </div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `).join('');
-}
-
-/* ── TABS ── */
-function showTab(tab, el){
-  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  document.getElementById('view-'+tab).classList.add('active');
-  el.classList.add('active');
-  if(tab==='admin') renderAdmin();
-  if(tab==='ranking') renderRanking();
-}
-
-/* ── PALPITE ── */
-function enviarPalpite(){
-  const nome = document.getElementById('inp-nome').value.trim();
-  const camp = document.getElementById('inp-campeon').value;
-  if(!nome){ toast('⚠️ Digite seu nome!'); return; }
-  if(!camp){ toast('⚠️ Escolha o campeão!'); return; }
-  if(dados.p.find(x=>x.nome.toLowerCase()===nome.toLowerCase())){
-    toast('⚠️ Esse nome já está cadastrado!'); return;
-  }
-  const pl={};
-  for(const j of JOGOS){
-    const v1=document.getElementById('p_'+j.id+'_1').value;
-    const v2=document.getElementById('p_'+j.id+'_2').value;
-    if(v1===''||v2===''){toast('⚠️ Preencha todos os placares!');return;}
-    pl[j.id]={a:v1,b:v2};
-  }
-  dados.p.push({id:Date.now(),nome,camp,pl,pago:false,data:new Date().toLocaleDateString('pt-BR')});
-  salvar();
-  toast('✅ Palpite enviado! Faça o PIX para confirmar 💚');
-  document.getElementById('inp-nome').value='';
-  document.getElementById('inp-campeon').value='';
-  renderJogos();
-}
-
-/* ── ADMIN ── */
-function verificarSenha(){
-  if(document.getElementById('inp-senha').value===SENHA){
-    adminOk=true;
-    document.getElementById('admin-lock').style.display='none';
-    document.getElementById('admin-content').style.display='block';
-    renderAdmin();
+/* ── HEADER ── */
+function renderHeader(){
+  document.getElementById('flag1').textContent=S.f1;
+  document.getElementById('flag2').textContent=S.f2;
+  document.getElementById('h-t1').textContent=S.t1;
+  document.getElementById('h-t2').textContent=S.t2;
+  document.getElementById('h-info').textContent=S.info;
+  document.getElementById('pc-f1').textContent=S.f1;
+  document.getElementById('pc-f2').textContent=S.f2;
+  document.getElementById('pc-t1').textContent=S.t1;
+  document.getElementById('pc-t2').textContent=S.t2;
+  document.getElementById('pc-g1').textContent=S.oficial.g1!==null?S.oficial.g1:'?';
+  document.getElementById('pc-g2').textContent=S.oficial.g2!==null?S.oficial.g2:'?';
+  const sw=document.getElementById('pc-status-wrap');
+  if(S.fin){
+    sw.innerHTML='<div class="tag-ok">✅ Resultado confirmado</div>';
+  } else if(S.oficial.g1!==null){
+    sw.innerHTML='<div class="tag-live">🔴 Ao vivo</div>';
   } else {
-    document.getElementById('senha-erro').style.display='block';
+    sw.innerHTML='<div class="placar-status">Aguardando o jogo começar</div>';
   }
 }
 
-function renderAdmin(){
-  if(!adminOk) return;
-  const ps=dados.p;
-  const pg=ps.filter(p=>p.pago).length;
-  document.getElementById('stat-total').textContent=ps.length;
-  document.getElementById('stat-pagos').textContent=pg;
-  document.getElementById('stat-pend').textContent=ps.length-pg;
-  document.getElementById('stat-caixa').textContent='R$ '+(pg*VALOR).toFixed(0);
-  const tb=document.getElementById('tabela-body');
-  document.getElementById('empty-admin').style.display=ps.length?'none':'block';
-  tb.innerHTML=ps.map((p,i)=>`
-    <tr>
-      <td style="color:var(--muted);font-weight:700">${i+1}</td>
-      <td><div class="nome-td">${p.nome}</div><div class="data-td">${p.data}</div></td>
-      <td style="font-size:13px">${p.camp}</td>
-      <td>
-        <button class="badge-pago ${p.pago?'sim':'nao'}" onclick="togglePago(${p.id})">
-          ${p.pago?'✅ Pago':'⏳ Pendente'}
-        </button>
-      </td>
-      <td>
-        <button class="btn-ver" onclick="verPalpites(${p.id})">Ver</button>
-        <button class="btn-del" onclick="deletar(${p.id})">🗑</button>
-      </td>
-    </tr>
-  `).join('');
-}
-
-function togglePago(id){
-  const p=dados.p.find(x=>x.id===id);
-  if(!p) return;
-  p.pago=!p.pago; salvar(); renderAdmin();
-  toast(p.pago?'✅ PIX confirmado!':'⏳ Marcado como pendente');
-}
-
-function deletar(id){
-  if(!confirm('Remover este participante?')) return;
-  dados.p=dados.p.filter(x=>x.id!==id); salvar(); renderAdmin();
-  toast('🗑 Participante removido');
-}
-
-function verPalpites(id){
-  const p=dados.p.find(x=>x.id===id);
-  if(!p) return;
-  document.getElementById('modal-nome').textContent=p.nome;
-  document.getElementById('modal-body').innerHTML=`
-    <div style="margin-bottom:12px">
-      <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px">Campeão apostado</div>
-      <div style="font-size:18px;font-weight:700">${p.camp}</div>
-    </div>
-    <hr class="divider">
-    <div style="font-size:11px;color:var(--muted);font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px">Placares apostados</div>
-    <div class="palpites-grid">
-      ${JOGOS.map(j=>{
-        const pl=p.pl[j.id]||{a:'?',b:'?'};
-        return `<div class="palpite-item">
-          <span class="palpite-jogo">${j.f1} × ${j.f2}</span>
-          <span class="palpite-placar">${pl.a} × ${pl.b}</span>
-        </div>`;
-      }).join('')}
-    </div>
-    <div class="detail-row" style="background:${p.pago?'rgba(0,155,78,0.1)':'rgba(255,90,114,0.08)'};border:1px solid ${p.pago?'rgba(0,155,78,0.25)':'rgba(255,90,114,0.2)'};margin-top:12px">
-      <span style="font-weight:700;color:${p.pago?'#3dd68c':'#ff7a8a'}">${p.pago?'✅ PIX confirmado':'⏳ Aguardando PIX de R$ '+VALOR}</span>
-    </div>
-  `;
-  document.getElementById('modal-overlay').classList.add('open');
-}
-
-function fecharModal(){ document.getElementById('modal-overlay').classList.remove('open'); }
-document.getElementById('modal-overlay').addEventListener('click',function(e){if(e.target===this)fecharModal();});
-
-/* ── RANKING ── */
-function renderRanking(){
-  const ps=dados.p;
-  const list=document.getElementById('ranking-list');
-  const empty=document.getElementById('empty-ranking');
-  if(!ps.length){list.innerHTML='';empty.style.display='block';return;}
-  empty.style.display='none';
-  list.innerHTML=ps.map((p,i)=>{
-    const cls=i===0?'g':i===1?'s':i===2?'b':'';
-    const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
-    return `<div class="rank-item">
-      <div class="rank-pos ${cls}">${medal||(i+1)}</div>
-      <div class="rank-info">
-        <div class="rank-nome">${p.nome}</div>
-        <div class="rank-camp">${p.camp}</div>
+/* ── CARDS ── */
+function renderCards(){
+  const grid=document.getElementById('cards-grid');
+  const o1=S.oficial.g1, o2=S.oficial.g2;
+  grid.innerHTML=S.nomes.map((nome,i)=>{
+    const pal=S.palpites[nome]||{g1:'',g2:''};
+    const pg=S.pixPago[nome]||false;
+    const av=CORES[i%CORES.length];
+    let cls='pessoa-card', res='', badge='';
+    if(S.fin && o1!==null && pal.g1!==''){
+      const p1=parseInt(pal.g1),p2=parseInt(pal.g2);
+      const ex=p1===o1&&p2===o2;
+      const rv=o1>o2?1:o1<o2?-1:0, rp=p1>p2?1:p1<p2?-1:0;
+      if(ex){ cls+=' acertou'; res='<div class="resultado-txt r-acerto">🎯 Placar exato! +3pts</div>'; badge='<div class="pts-badge pts-v">+3</div>'; }
+      else if(rv===rp){ cls+=' acertou'; res='<div class="resultado-txt r-acerto">✅ Vencedor certo +1pt</div>'; badge='<div class="pts-badge pts-v">+1</div>'; }
+      else { cls+=' errou'; res='<div class="resultado-txt r-erro">❌ Não acertou</div>'; badge='<div class="pts-badge pts-r">+0</div>'; }
+    } else if(pal.g1!==''){
+      res='<div class="resultado-txt r-aguarda">Palpite enviado ✓</div>';
+    } else {
+      res='<div class="resultado-txt r-aguarda">Aguardando palpite</div>';
+    }
+    if(pg) cls+=' pago-ok';
+    const dis=S.fin?'disabled':'';
+    const pixLabel=pg?'✅ PIX pago':'⏳ PIX pendente';
+    const pixCls=pg?'pago':'pendente';
+    return `<div class="${cls}">
+      ${badge}
+      <div class="pessoa-avatar ${av}">${ini(nome)}</div>
+      <div class="pessoa-nome">${nome}</div>
+      <div class="inp-row">
+        <input class="inp-placar" type="number" min="0" max="20"
+          value="${pal.g1}" placeholder="0" ${dis}
+          oninput="savePal('${nome}',this,1)">
+        <span class="inp-x">×</span>
+        <input class="inp-placar" type="number" min="0" max="20"
+          value="${pal.g2}" placeholder="0" ${dis}
+          oninput="savePal('${nome}',this,2)">
       </div>
-      <div style="display:flex;align-items:center;gap:8px">
-        ${!p.pago?`<span class="rank-pend">PIX pend.</span>`:''}
-        <div class="rank-pts">0<span style="font-family:'Barlow',sans-serif;font-size:11px;color:var(--muted);font-weight:700"> pts</span></div>
-      </div>
+      ${res}
+      <div class="pix-mini ${pixCls}" onclick="togglePix('${nome}')">${pixLabel}</div>
     </div>`;
   }).join('');
+  renderPixAdmin();
+}
+
+function savePal(nome,el,c){
+  if(S.fin) return;
+  if(!S.palpites[nome]) S.palpites[nome]={g1:'',g2:''};
+  S.palpites[nome]['g'+c]=el.value;
+  salvar();
+}
+
+function togglePix(nome){
+  S.pixPago[nome]=!S.pixPago[nome];
+  salvar(); renderCards();
+  toast(S.pixPago[nome]?'✅ PIX confirmado para '+nome:'⏳ PIX marcado como pendente');
+}
+
+/* ── ADMIN PIX LIST ── */
+function renderPixAdmin(){
+  if(!adminOk) return;
+  const el=document.getElementById('admin-pix-list');
+  if(!el) return;
+  el.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:6px">
+    ${S.nomes.map(n=>{
+      const pg=S.pixPago[n]||false;
+      return `<button onclick="togglePix('${n}')" style="padding:8px 10px;border-radius:9px;border:1px solid ${pg?'rgba(0,212,106,0.35)':'rgba(255,165,0,0.25)'};background:${pg?'rgba(0,100,40,0.3)':'rgba(60,30,0,0.3)'};color:${pg?'#00d46a':'#ffb347'};font-family:Barlow Condensed,sans-serif;font-weight:700;font-size:13px;cursor:pointer;letter-spacing:.5px">
+        ${pg?'✅':'⏳'} ${n}
+      </button>`;
+    }).join('')}
+  </div>`;
 }
 
 /* ── PIX ── */
 function copiarPix(){
-  navigator.clipboard.writeText(PIX).then(()=>toast('📋 Chave PIX copiada!'));
+  navigator.clipboard.writeText(S.pix).then(()=>toast('📋 Chave PIX copiada!'));
 }
 
-/* ── EXPORT ── */
-function exportarCSV(){
-  if(!dados.p.length){toast('Nenhum dado para exportar');return;}
-  const h='Nome,Campeão,PIX Pago,Data\n';
-  const r=dados.p.map(p=>`"${p.nome}","${p.camp}","${p.pago?'Sim':'Não'}","${p.data}"`).join('\n');
-  const a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([h+r],{type:'text/csv'}));
-  a.download='bolao_copa_2026.csv'; a.click();
+/* ── ADMIN ── */
+function toggleAdmin(){
+  accAberto=!accAberto;
+  document.getElementById('acc-body').classList.toggle('open',accAberto);
+  document.getElementById('acc-seta').textContent=accAberto?'▲':'▼';
+}
+function entrar(){
+  if(document.getElementById('inp-senha').value===SENHA){
+    adminOk=true;
+    document.getElementById('lock-box').style.display='none';
+    document.getElementById('admin-painel').style.display='block';
+    preAdmin();
+  } else {
+    document.getElementById('lock-err').style.display='block';
+  }
+}
+function addParticipante(){
+  const inp = document.getElementById('a-novo');
+  const nome = inp.value.trim();
+  if(!nome){ toast('⚠️ Digite um nome!'); return; }
+  if(S.nomes.find(n=>n.toLowerCase()===nome.toLowerCase())){ toast('⚠️ Nome já existe!'); return; }
+  S.nomes.push(nome);
+  document.getElementById('a-nomes').value = S.nomes.join(', ');
+  inp.value = '';
+  salvar(); renderCards(); renderListaRemover();
+  toast('✅ ' + nome + ' adicionado!');
+}
+
+function removerParticipante(nome){
+  if(!confirm('Remover ' + nome + ' da lista?')) return;
+  S.nomes = S.nomes.filter(n=>n!==nome);
+  delete S.palpites[nome];
+  delete S.pixPago[nome];
+  document.getElementById('a-nomes').value = S.nomes.join(', ');
+  salvar(); renderCards(); renderListaRemover(); renderPixAdmin();
+  toast('🗑️ ' + nome + ' removido');
+}
+
+function renderListaRemover(){
+  const el = document.getElementById('lista-remover');
+  if(!el) return;
+  el.innerHTML = S.nomes.map(n=>`
+    <button onclick="removerParticipante('${n}')" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:8px;border:1px solid rgba(255,68,68,0.3);background:rgba(255,68,68,0.08);color:#ff7a7a;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;cursor:pointer;transition:all .2s" onmouseover="this.style.background='rgba(255,68,68,0.18)'" onmouseout="this.style.background='rgba(255,68,68,0.08)'">
+      ${n} ✕
+    </button>
+  `).join('');
+}
+
+function preAdmin(){
+  document.getElementById('a-f1').value=S.f1;
+  document.getElementById('a-t1').value=S.t1;
+  document.getElementById('a-f2').value=S.f2;
+  document.getElementById('a-t2').value=S.t2;
+  document.getElementById('a-info').value=S.info;
+  document.getElementById('a-nomes').value=S.nomes.join(', ');
+  document.getElementById('a-pix').value=S.pix;
+  document.getElementById('a-valor').value=S.valor;
+  if(S.oficial.g1!==null) document.getElementById('a-g1').value=S.oficial.g1;
+  if(S.oficial.g2!==null) document.getElementById('a-g2').value=S.oficial.g2;
+  document.getElementById('al-t1').textContent=S.t1;
+  document.getElementById('al-t2').textContent=S.t2;
+  renderPixAdmin();
+  renderListaRemover();
+}
+function atualizarJogo(){
+  S.f1=document.getElementById('a-f1').value.trim()||S.f1;
+  S.t1=document.getElementById('a-t1').value.trim()||S.t1;
+  S.f2=document.getElementById('a-f2').value.trim()||S.f2;
+  S.t2=document.getElementById('a-t2').value.trim()||S.t2;
+  S.info=document.getElementById('a-info').value.trim()||S.info;
+  S.nomes=document.getElementById('a-nomes').value.split(',').map(n=>n.trim()).filter(Boolean).slice(0,5);
+  S.pix=document.getElementById('a-pix').value.trim()||S.pix;
+  S.valor=parseInt(document.getElementById('a-valor').value)||S.valor;
+  salvar(); renderHeader(); renderCards();
+  document.getElementById('al-t1').textContent=S.t1;
+  document.getElementById('al-t2').textContent=S.t2;
+  document.getElementById('pix-display').textContent=S.pix;
+  toast('✏️ Jogo atualizado!');
+}
+function confirmarResultado(){
+  const v1=document.getElementById('a-g1').value;
+  const v2=document.getElementById('a-g2').value;
+  if(v1===''||v2===''){ toast('⚠️ Coloque o placar oficial!'); return; }
+  S.oficial.g1=parseInt(v1); S.oficial.g2=parseInt(v2);
+  S.fin=true; salvar(); renderHeader(); renderCards();
+  toast('✅ Resultado confirmado! Pontos calculados 🎯');
+}
+function resetarJogo(){
+  if(!confirm('Resetar para um novo jogo? Os palpites atuais serão apagados.')) return;
+  S.palpites={}; S.pixPago={}; S.oficial={g1:null,g2:null}; S.fin=false;
+  salvar(); renderHeader(); renderCards();
+  toast('🔄 Pronto para o próximo jogo!');
 }
 
 /* ── TOAST ── */
@@ -961,7 +877,8 @@ function toast(msg){
 }
 
 /* ── INIT ── */
-renderJogos();
+renderHeader();
+renderCards();
 </script>
 
 
